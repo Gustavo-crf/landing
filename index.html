@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Férias do ITATOPICS | Rumo ao ITA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ita-dark: #0a1628;
+            --ita-navy: #0d2240;
+            --ita-blue: #1a3a5c;
+            --ita-accent: #4a9eff;
+            --ita-gold: #d4a853;
+            --ita-silver: #b8c5d6;
+            --white: #ffffff;
+            --light-gray: #e8eef5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--ita-dark);
+            color: var(--white);
+            line-height: 1.7;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: 
+                radial-gradient(ellipse at 15% 15%, rgba(212, 168, 83, 0.25) 0%, transparent 40%),
+                radial-gradient(ellipse at 85% 20%, rgba(212, 168, 83, 0.2) 0%, transparent 35%),
+                radial-gradient(ellipse at 50% 80%, rgba(74, 158, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(212, 168, 83, 0.15) 0%, transparent 40%),
+                linear-gradient(180deg, var(--ita-dark) 0%, var(--ita-navy) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a9eff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .plane-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-logo {
+            max-width: 180px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, var(--ita-accent), var(--ita-blue));
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .curso-ferias-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: var(--ita-gold);
+            text-shadow: 0 0 40px rgba(212, 168, 83, 0.6), 0 0 80px rgba(212, 168, 83, 0.3);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 40px rgba(212, 168, 83, 0.6), 0 0 80px rgba(212, 168, 83, 0.3); }
+            to { text-shadow: 0 0 60px rgba(212, 168, 83, 0.8), 0 0 100px rgba(212, 168, 83, 0.5); }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 60px rgba(212, 168, 83, 0.3);
+        }
+
+        .hero h1 span {
+            color: var(--ita-gold);
+            text-shadow: 0 0 40px rgba(212, 168, 83, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--ita-silver);
+            max-width: 750px;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dates {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .date-box {
+            background: rgba(74, 158, 255, 0.1);
+            border: 1px solid var(--ita-accent);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .date-box .day {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--ita-accent);
+        }
+
+        .date-box .month {
+            font-size: 0.8rem;
+            color: var(--ita-silver);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--ita-gold), #c49443);
+            color: var(--ita-dark);
+            padding: 1.3rem 3.5rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(212, 168, 83, 0.4), 0 0 60px rgba(212, 168, 83, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(212, 168, 83, 0.5), 0 0 80px rgba(212, 168, 83, 0.3);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--ita-accent);
+            color: var(--white);
+            box-shadow: none;
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--ita-accent);
+            color: var(--ita-dark);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container.wide {
+            max-width: 1400px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title span {
+            color: var(--ita-gold);
+            text-shadow: 0 0 30px rgba(212, 168, 83, 0.4);
+        }
+
+        /* Problem Section */
+        .problem {
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(212, 168, 83, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(212, 168, 83, 0.1) 0%, transparent 40%),
+                linear-gradient(180deg, var(--ita-navy) 0%, var(--ita-blue) 100%);
+            padding: 4rem 2rem;
+        }
+
+        .problem-content {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .problem-content p {
+            font-size: 1.35rem;
+            color: var(--ita-silver);
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-content .ou-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--ita-gold);
+            margin: 1rem 0;
+            text-shadow: 0 0 30px rgba(212, 168, 83, 0.4);
+        }
+
+        .problem-content .highlight {
+            background: linear-gradient(135deg, rgba(212, 168, 83, 0.2), rgba(212, 168, 83, 0.05));
+            border-left: 4px solid var(--ita-gold);
+            padding: 1.5rem 2rem;
+            text-align: left;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+            display: inline-block;
+            box-shadow: 0 0 40px rgba(212, 168, 83, 0.15);
+        }
+
+        .problem-content .highlight p {
+            margin-bottom: 0;
+            font-size: 1.4rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .problem-content .closing-text {
+            margin-top: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-content .closing-bold {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--ita-gold);
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(212, 168, 83, 0.12) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 168, 83, 0.1) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 0%, rgba(74, 158, 255, 0.1) 0%, transparent 50%),
+                var(--ita-dark);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .benefit-card {
+            background: linear-gradient(180deg, rgba(26, 58, 92, 0.9), rgba(13, 34, 64, 0.95));
+            border: 1px solid rgba(74, 158, 255, 0.3);
+            border-radius: 16px;
+            padding: 1.8rem 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ita-accent);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .benefit-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--ita-gold);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .benefit-card p {
+            color: var(--ita-silver);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .benefit-card .benefit-intro {
+            margin-bottom: 1rem;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .benefit-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .benefit-card ul li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: var(--ita-silver);
+            font-size: 0.9rem;
+        }
+
+        .benefit-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--ita-accent);
+            font-weight: bold;
+        }
+
+        .benefit-card ul li .subject {
+            color: var(--ita-accent);
+            font-weight: 600;
+        }
+
+        .benefit-card .benefit-conclusion {
+            margin-top: auto;
+            padding-top: 1rem;
+            color: var(--ita-gold);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 1100px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .benefit-card {
+                min-height: auto;
+            }
+        }
+
+        /* Bonus Section */
+        .bonus {
+            background: linear-gradient(135deg, var(--ita-blue), var(--ita-navy));
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid var(--ita-gold);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .bonus::before {
+            content: '🎁';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.05;
+            right: 50%;
+            transform: translateX(50%);
+            top: -20px;
+        }
+
+        .bonus h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            color: var(--ita-gold);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(212, 168, 83, 0.4);
+        }
+
+        .bonus p {
+            color: var(--ita-silver);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bonus p strong {
+            color: var(--ita-gold);
+        }
+
+        /* Team Section */
+        .team {
+            background: var(--ita-navy);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, var(--ita-blue), var(--ita-dark));
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(74, 158, 255, 0.2);
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ita-accent), var(--ita-navy));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid var(--ita-accent);
+            overflow: hidden;
+        }
+
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-card h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .role {
+            color: var(--ita-accent);
+            font-size: 0.9rem;
+        }
+
+        /* Price Section */
+        .pricing {
+            background: 
+                radial-gradient(ellipse at 50% 50%, rgba(212, 168, 83, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 30% 30%, rgba(212, 168, 83, 0.1) 0%, transparent 40%),
+                radial-gradient(ellipse at 70% 70%, rgba(212, 168, 83, 0.1) 0%, transparent 40%),
+                var(--ita-dark);
+            text-align: center;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, var(--ita-navy), var(--ita-blue));
+            border: 2px solid var(--ita-gold);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 80px rgba(212, 168, 83, 0.2), 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .price-card::before {
+            content: 'OFERTA ESPECIAL';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ita-gold);
+            color: var(--ita-dark);
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(212, 168, 83, 0.5);
+        }
+
+        .price-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--ita-gold);
+            margin: 1rem 0;
+            text-shadow: 0 0 40px rgba(212, 168, 83, 0.4);
+        }
+
+        .price-value small {
+            font-size: 1.8rem;
+            color: var(--ita-silver);
+        }
+
+        .price-info {
+            color: var(--ita-silver);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(180deg, var(--ita-blue) 0%, var(--ita-dark) 100%);
+            text-align: center;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            color: var(--ita-silver);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .final-cta .urgency {
+            color: var(--ita-gold);
+            font-weight: 600;
+        }
+
+        /* Logos Section */
+        .logos {
+            background: var(--ita-dark);
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(74, 158, 255, 0.1);
+        }
+
+        .logos-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 60px;
+            background: rgba(74, 158, 255, 0.1);
+            border: 1px dashed var(--ita-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ita-silver);
+            font-size: 0.8rem;
+        }
+
+        .logo-img {
+            max-height: 100px;
+            max-width: 220px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--ita-dark);
+            padding: 2rem;
+            text-align: center;
+            color: var(--ita-silver);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(74, 158, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
+            .dates {
+                gap: 0.3rem;
+            }
+
+            .date-box {
+                padding: 0.8rem 1rem;
+            }
+
+            .date-box .day {
+                font-size: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .bonus {
+                padding: 2rem;
+            }
+        }
+
+        /* Scroll animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="ITA_logo.png" alt="ITA Topics" class="hero-logo">
+        <div class="hero-badge">100% Online • Ao Vivo</div>
+        <div class="curso-ferias-label">Curso de Férias ITATOPICS</div>
+        <h1>Enquanto a Maioria Descansa,<br><span>A Sua Aprovação Começa</span></h1>
+        <p class="hero-subtitle">Janeiro é o mês mais perigoso para quem estuda para o ITA. É aqui que se cria o abismo entre quem "quer passar" e quem <strong>vai passar</strong>.</p>
+        
+        <div class="dates">
+            <div class="date-box">
+                <div class="day">12</div>
+                <div class="month">Janeiro</div>
+            </div>
+            <div class="date-box">
+                <div class="day">13</div>
+                <div class="month">Janeiro</div>
+            </div>
+            <div class="date-box">
+                <div class="day">14</div>
+                <div class="month">Janeiro</div>
+            </div>
+            <div class="date-box">
+                <div class="day">15</div>
+                <div class="month">Janeiro</div>
+            </div>
+            <div class="date-box">
+                <div class="day">16</div>
+                <div class="month">Janeiro</div>
+            </div>
+        </div>
+        
+        <a href="https://www.contate.me/5532984501590127" target="_blank" class="cta-button">Garantir Minha Vaga</a>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <div class="problem-content fade-in">
+                <h2 class="section-title">Você Tem <span>Duas Escolhas</span></h2>
+                <p>Começar o ano letivo "frio" e correr atrás do prejuízo...</p>
+                <p class="ou-text">OU</p>
+                <p>Transformar suas férias na alavanca da sua aprovação.</p>
+                
+                <div class="highlight">
+                    <p>🚀 Apresento a <strong>Curso de Férias do ITATOPICS</strong>.</p>
+                </div>
+                
+                <p class="closing-text">Não é sobre perder suas férias. É sobre investir seu tempo no que realmente derruba candidatos.</p>
+                <p class="closing-bold"><strong>Vamos te ensinar do ZERO conteúdos essenciais antes mesmo do ano começar.</strong></p>
+                
+                <a href="https://www.contate.me/5532984501590127" target="_blank" class="cta-button secondary">Quero Começar na Frente</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container wide">
+            <h2 class="section-title fade-in">O Que Te Espera <span>No Curso</span></h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">⚔️</div>
+                    <h3>Domínio dos Pesos Pesados</h3>
+                    <p class="benefit-intro">Aulas completas (Teoria + Exercícios):</p>
+                    <ul>
+                        <li><span class="subject">Química Orgânica</span></li>
+                        <li><span class="subject">Cinética</span></li>
+                        <li><span class="subject">Equilíbrio</span></li>
+                        <li><span class="subject">Eletromagnetismo</span></li>
+                        <li><span class="subject">Dinâmica</span></li>
+                        <li><span class="subject">Complexos</span></li>
+                        <li><span class="subject">Matrizes</span></li>
+                    </ul>
+                    <p class="benefit-conclusion">Chegue em Fevereiro com isso liquidado.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🎖️</div>
+                    <h3>Estratégia</h3>
+                    <p class="benefit-intro">Mentoria com quem já passou no ITA:</p>
+                    <ul>
+                        <li>Aprenda a montar <span class="subject">cronograma</span></li>
+                        <li>Estratégia de <span class="subject">prova</span> de verdade</li>
+                        <li>Dicas de quem <span class="subject">passou</span></li>
+                    </ul>
+                    <p class="benefit-conclusion">Experiência real de aprovados.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🔬</div>
+                    <h3>Raio-X do Seu Nível</h3>
+                    <p class="benefit-intro">Simulado completo com:</p>
+                    <ul>
+                        <li><span class="subject">Correção</span> detalhada</li>
+                        <li><span class="subject">Feedback</span> individual</li>
+                        <li>Análise dos seus <span class="subject">pontos fracos</span></li>
+                    </ul>
+                    <p class="benefit-conclusion">Descubra seus buracos agora, não na prova.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🗺️</div>
+                    <h3>O Mapa do ITA</h3>
+                    <p class="benefit-intro">Material exclusivo:</p>
+                    <ul>
+                        <li>Guia de estudos <span class="subject">personalizado</span></li>
+                        <li><span class="subject">Bizuários</span> exclusivos</li>
+                        <li>Revisão <span class="subject">rápida</span> e eficiente</li>
+                    </ul>
+                    <p class="benefit-conclusion">Tudo organizado para você.</p>
+                </div>
+            </div>
+            
+            <div class="bonus fade-in">
+                <h3>🎁 Bônus de Elite</h3>
+                <p>Acesso total ao nosso <strong>Curso de revisão ITA 2025:</strong></p>
+                <p><strong>Cristalografia, Polímeros, Física Moderna</strong> e mais 9 listas completas de exercícios.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="https://www.contate.me/5532984501590127" target="_blank" class="cta-button">Quero Todos os Benefícios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <div class="container">
+            <h2 class="section-title fade-in">Conheça <span>A Equipe</span></h2>
+            
+            <div class="team-grid">
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="adm1.jpeg" alt="Felipe Bisca">
+                    </div>
+                    <h4>Felipe Bisca</h4>
+                    <p class="role">Engenharia Civil Aeronáutica - ITA</p>
+                </div>
+                
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="adm2.jpeg" alt="Gustavo Lima">
+                    </div>
+                    <h4>Gustavo Lima</h4>
+                    <p class="role">Engenharia Mecânica Aeronáutica - ITA</p>
+                </div>
+                
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="adm3.png" alt="Victor Alagoinhas">
+                    </div>
+                    <h4>Victor Alagoinhas</h4>
+                    <p class="role">Engenharia Aeroespacial - ITA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="preco">
+        <div class="container">
+            <h2 class="section-title fade-in">Invista na Sua <span>Aprovação</span></h2>
+            
+            <div class="price-card fade-in">
+                <p class="price-info">Curso de Férias Completo</p>
+                <div class="price-value">
+                    <small>R$</small> 97,90
+                </div>
+                <p class="price-info">Acesso a todas as aulas, mentorias, simulados e bônus exclusivos</p>
+                <a href="https://www.contate.me/5532984501590127" target="_blank" class="cta-button">Garantir Minha Vaga Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="section-title fade-in">O H8 Te Espera</h2>
+            <p class="fade-in">Não deixe para "ver no que dá".</p>
+            <p class="fade-in urgency">O portão só abre para quem se antecipa.</p>
+            <br>
+            <a href="https://www.contate.me/5532984501590127" target="_blank" class="cta-button fade-in">Clique Aqui e Garanta Sua Vaga</a>
+        </div>
+    </section>
+
+    <!-- Logos Section -->
+    <section class="logos">
+        <div class="logos-container">
+            <img src="ITA_logo.png" alt="ITA Topics Logo" class="logo-img">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Curso de Férias do ITATOPICS. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
