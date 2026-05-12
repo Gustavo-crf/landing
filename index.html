@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulados Modelo ITA | ITATOPICS</title>
+    <title>Fórmulas e Apostilas ITA e IME | ITATOPICS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -539,6 +539,30 @@
             box-shadow: 0 0 30px rgba(212, 168, 83, 0.5);
         }
 
+        .price-card.no-ribbon::before {
+            display: none;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 960px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        @media (max-width: 900px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .price-card.soft {
+            border-color: rgba(74, 158, 255, 0.45);
+            box-shadow: 0 0 50px rgba(74, 158, 255, 0.12), 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
         .price-card .price-info + .price-info {
             margin-top: 0.5rem;
         }
@@ -672,106 +696,441 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Produtos, imagens e CTAs */
+        .products-intro {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3rem;
+            color: var(--ita-silver);
+            font-size: 1.15rem;
+        }
+
+        .products-category {
+            margin-bottom: 4rem;
+        }
+
+        .products-category:last-of-type {
+            margin-bottom: 1rem;
+        }
+
+        .category-label {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.2), rgba(26, 58, 92, 0.5));
+            border: 1px solid var(--ita-accent);
+            color: var(--ita-accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            color: var(--ita-gold);
+            text-align: center;
+            margin-bottom: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        .category-sub {
+            text-align: center;
+            color: var(--ita-silver);
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            font-size: 1.05rem;
+        }
+
+        .product-image-slot {
+            aspect-ratio: 2 / 3;
+            border-radius: 12px;
+            background: rgba(74, 158, 255, 0.06);
+            border: 2px dashed rgba(74, 158, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ita-silver);
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.4;
+            width: 100%;
+        }
+
+        .product-image-slot.has-img {
+            border-style: solid;
+            border-color: rgba(74, 158, 255, 0.25);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .product-image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .product-image-slot.product-image-carousel {
+            padding: 0;
+            display: block;
+            position: relative;
+            width: 100%;
+            max-width: min(480px, 100%);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .product-image-carousel .carousel-viewport {
+            overflow: hidden;
+            aspect-ratio: 2 / 3;
+            width: 100%;
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(10, 22, 40, 0.95), rgba(13, 34, 64, 0.9));
+        }
+
+        .product-image-carousel .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .product-image-carousel .carousel-track img {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            flex-shrink: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .product-image-carousel .carousel-track {
+                transition-duration: 0.05s;
+            }
+        }
+
+        .benefit-card .product-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--ita-gold);
+            text-align: center;
+            margin: 0.25rem 0 1rem;
+            letter-spacing: 1px;
+        }
+
+        .benefit-card .product-price small {
+            font-size: 1rem;
+            color: var(--ita-silver);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+
+        .benefit-card .product-cta {
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .benefit-card .product-cta a {
+            width: 100%;
+            text-align: center;
+            white-space: normal;
+            line-height: 1.25;
+            padding: 1rem 1.15rem;
+            font-size: 0.95rem;
+        }
+
+        .product-cta-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .product-cta-stack .cta-button {
+            padding: 0.72rem 0.9rem;
+            font-size: 0.88rem;
+        }
+
+        .benefit-card.apostila-card {
+            min-height: 0;
+        }
+
+        /* Três cards: o grid padrão usa 4 colunas e os 3 cards ficam à esquerda; aqui bloco centralizado */
+        .benefits-grid.benefits-grid--3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            max-width: 1240px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 900px) {
+            .benefits-grid.benefits-grid--3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 680px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .benefits-grid.benefits-grid--3 {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+        }
+
+        .apostilas-destaque {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 2rem;
+            padding: 1.1rem 1.35rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(212, 168, 83, 0.12), rgba(74, 158, 255, 0.08));
+            border: 1px solid rgba(212, 168, 83, 0.35);
+            color: var(--ita-silver);
+            font-size: 1.05rem;
+            line-height: 1.55;
+        }
+
+        .apostilas-destaque strong {
+            color: var(--ita-gold);
+            font-weight: 700;
+        }
+
     </style>
 </head>
 <body>
     <!-- Hero Section -->
     <section class="hero">
         <img src="ITA_logo.png" alt="ITA Topics" class="hero-logo">
-        <div class="hero-badge">Simulados Modelo ITA</div>
-        <h1>Todo Domingo<br><span>Um Simulado</span></h1>
-        <p class="hero-subtitle">Você receberá o simulado, receberá também a resolução comentada desse simulado, correção personalizada da sua prova. Nota e um ranking da turma.</p>
+        <div class="hero-badge">Materiais ITATOPICS</div>
+        <h1>Fórmulas e Apostilas<br><span>No Padrão ITA e IME</span></h1>
+        <p class="hero-subtitle">Fórmulas organizadas pra revisar rápido, apostilas com questões de verdade do ITA, do resumo à resolução passo a passo. Direto ao ponto, no jeito de quem já foi aprovado.</p>
         
         <div class="dates">
             <div class="date-box">
-                <div class="day">40</div>
-                <div class="month">Simulados</div>
+                <div class="day">ITA</div>
+            </div>
+            <div class="date-box">
+                <div class="day">IME</div>
+            </div>
+            <div class="date-box">
+                <div class="month">Questões desde:</div>
+                <div class="day">2004</div>
             </div>
         </div>
         
-        <a href="https://pay.kiwify.com.br/QmsKFaJ" target="_blank" class="cta-button">Garantir Minha Vaga</a>
+        <a href="#produtos" class="cta-button">Ver materiais</a>
     </section>
 
     <!-- Problem Section -->
     <section class="problem">
         <div class="container">
             <div class="problem-content fade-in">
-                <h2 class="section-title">Você Tem <span>Duas Escolhas</span></h2>
-                <p>Continuar fazendo sempre o mesmo...</p>
-                <p class="ou-text">OU</p>
-                <p>Começar a praticar com simulados parecidos com a prova do ITA, com feedback, resolução e ranking.</p>
+                <h2 class="section-title">Revisão Rápida <span>ou Estudo Profundo</span></h2>
+                <p>Na reta final, você não precisa de mais uma pilha de PDF genérico.</p>
+                <p class="ou-text">Você precisa de clareza.</p>
+                <p>Fórmulas que condensam o que cai, do jeito que aprovados no ITA usam na preparação. Apostilas que juntam teoria enxuta com a prova de verdade, objetiva e discursiva, e ainda mostram o caminho completo até a resposta.</p>
                 
                 <div class="highlight">
-                    <p>🚀 Pois eu apresento o <strong>Combo de Simulados ITATOPICS</strong>.</p>
+                    <p>🎯 <strong>Fórmulários</strong> para não esquecer o essencial. <strong>Apostilas</strong> para dominar o padrão ITA com método.</p>
                 </div>
                 
-                <p class="closing-text">Você receberá também uma guia de conteúdos dos assuntos que estarão presentes nos simulados.</p>
+                <p class="closing-text">Escolha o material certo para o seu momento: revisão de alta densidade ou construção de repertório com questões comentadas.</p>
                 
-                <a href="https://pay.kiwify.com.br/QmsKFaJ" target="_blank" class="cta-button secondary">Quero os Simulados</a>
+                <a href="#produtos" class="cta-button secondary">Quero escolher meu material</a>
             </div>
         </div>
     </section>
 
-    <!-- Benefits Section -->
-    <section class="benefits">
+    <!-- Produtos -->
+    <section class="benefits" id="produtos">
         <div class="container wide">
-            <h2 class="section-title fade-in">O Que Te <span>Espera</span></h2>
-            
-            <div class="benefits-grid">
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon">📝</div>
-                    <h3>Simulados</h3>
-                    <p class="benefit-intro">Simulados completos modelo ITA:</p>
-                    <ul>
-                        <li><span class="subject">1ª Fase</span></li>
-                        <li>Discursivo de <span class="subject">Matemática</span></li>
-                        <li>Discursivo de <span class="subject">Química</span></li>
-                        <li>Discursivo de <span class="subject">Física</span></li>
-                        <li>Discursivo de <span class="subject">Português</span></li>
-                        <li><span class="subject">Redação</span></li>
-                    </ul>
-                    <p class="benefit-conclusion">Simulados idênticos à prova do ITA.</p>
-                </div>
-                
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon">📚</div>
-                    <h3>Resolução Comentada</h3>
-                    <p class="benefit-intro">Resolução completa do simulado:</p>
-                    <ul>
-                        <li>Resolução das <span class="subject">questões</span></li>
-                        <li>Bizus de como <span class="subject">"cartear"</span></li>
-                        <li>Separação dos <span class="subject">níveis</span> das questões</li>
-                    </ul>
-                    <p class="benefit-conclusion">Aprenda a resolver como os aprovados.</p>
-                </div>
-                
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon">✍️</div>
-                    <h3>Correção</h3>
-                    <p class="benefit-intro">Correção personalizada:</p>
-                    <ul>
-                        <li>Correção feita por <span class="subject">alunos do ITA</span></li>
-                        <li>Você receberá <span class="subject">nota</span> em cada questão</li>
-                        <li>Comentários de como melhorar a <span class="subject">organização</span> ou o <span class="subject">conteúdo</span></li>
-                    </ul>
-                    <p class="benefit-conclusion">Feedback detalhado para sua evolução.</p>
-                </div>
-                
-                <div class="benefit-card fade-in">
-                    <div class="benefit-icon">🏆</div>
-                    <h3>Ranking</h3>
-                    <p class="benefit-intro">Acompanhe seu desempenho:</p>
-                    <ul>
-                        <li>Ranking de <span class="subject">desempenho</span> seu</li>
-                        <li><span class="subject">Colocação</span> na turma</li>
-                        <li>Aqui você observa se está <span class="subject">evoluindo</span> ou não</li>
-                    </ul>
-                    <p class="benefit-conclusion">Veja sua evolução em tempo real.</p>
+            <h2 class="section-title fade-in">Materiais Que <span>Compõem Seu Plano</span></h2>
+            <p class="products-intro fade-in">Do eu acho que sei para eu sei explicar e resolver: fórmulas pra revisar com precisão e apostilas pra treinar com o histórico do ITA, com todas as questões resolvidas passo a passo.</p>
+
+            <div class="products-category fade-in">
+                <p class="category-label" style="display: block; text-align: center;">Linha fórmulários</p>
+                <h3 class="category-title">Fórmulários, revisão de alto impacto</h3>
+                <p class="category-sub">Todas as fórmulas das matérias, com foco no ITA e no IME. Organizadas pra você revisar do jeito que aprovados no ITA usam na preparação: menos ruído, mais retenção. Revisão rápida, completa e alinhada ao que importa na prova.</p>
+
+                <div class="benefits-grid benefits-grid--3">
+                    <div class="benefit-card fade-in">
+                        <div class="product-image-slot has-img product-image-carousel" data-img-slot="formulario-fisica" aria-label="Galeria do fórmulário de Física">
+                            <div class="carousel-viewport">
+                                <div class="carousel-track">
+                                    <img src="formf1.jpeg" alt="Fórmulário de Física">
+                                    <img src="formf2.jpeg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-icon">⚡</div>
+                        <h3>Fórmulário de Física</h3>
+                        <p class="benefit-intro">Equações e relações que aparecem de verdade em provas pesadas, prontas pra consulta inteligente, não pra decorar no escuro.</p>
+                        <div class="product-price"><small>a partir de</small><br>R$ 30,00</div>
+                        <ul>
+                            <li>Mapa completo das <span class="subject">fórmulas</span> da disciplina</li>
+                            <li>Foco <span class="subject">ITA e IME</span> na seleção e no uso</li>
+                            <li>Ideal para <span class="subject">ciclos de revisão</span> antes de simulados</li>
+                        </ul>
+                        <p class="benefit-conclusion">Menos tempo perdido folheando, mais tempo aplicando.</p>
+                        <div class="product-cta">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="cta-button js-product-link" data-link-key="formulario_fisica">Garantir fórmulário de Física</a>
+                        </div>
+                    </div>
+
+                    <div class="benefit-card fade-in">
+                        <div class="product-image-slot has-img product-image-carousel" data-img-slot="formulario-quimica" aria-label="Galeria do fórmulário de Química">
+                            <div class="carousel-viewport">
+                                <div class="carousel-track">
+                                    <img src="formq1.jpeg" alt="Fórmulário de Química">
+                                    <img src="formq2.jpeg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-icon">🧪</div>
+                        <h3>Fórmulário de Química</h3>
+                        <p class="benefit-intro">Constantes, relações e modelos reunidos pra você não travar na hora H, com a lógica de quem já dominou a prova.</p>
+                        <div class="product-price"><small>a partir de</small><br>R$ 30,00</div>
+                        <ul>
+                            <li>Referência <span class="subject">enxuta e confiável</span></li>
+                            <li>Pensado para <span class="subject">memorização ativa</span></li>
+                            <li>Alinhado ao <span class="subject">padrão ITA e IME</span></li>
+                        </ul>
+                        <p class="benefit-conclusion">Transforme revisão em segurança na prova.</p>
+                        <div class="product-cta">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="cta-button js-product-link" data-link-key="formulario_quimica">Garantir fórmulário de Química</a>
+                        </div>
+                    </div>
+
+                    <div class="benefit-card fade-in">
+                        <div class="product-image-slot has-img product-image-carousel" data-img-slot="formulario-matematica" aria-label="Galeria do fórmulário de Matemática">
+                            <div class="carousel-viewport">
+                                <div class="carousel-track">
+                                    <img src="formm1.jpeg" alt="Fórmulário de Matemática">
+                                    <img src="formm2.jpeg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-icon">📐</div>
+                        <h3>Fórmulário de Matemática</h3>
+                        <p class="benefit-intro">Identidades, limites clássicos, geometria analítica e o que costuma fazer diferença quando o relógio aperta, na mão, numa leitura só.</p>
+                        <div class="product-price"><small>a partir de</small><br>R$ 30,00</div>
+                        <ul>
+                            <li>Panorama <span class="subject">completo</span> das fórmulas da matéria</li>
+                            <li>Ótimo para <span class="subject">warm-up</span> antes de listas e simulados</li>
+                            <li>Revisão com <span class="subject">padrão de aprovado</span></li>
+                        </ul>
+                        <p class="benefit-conclusion">A matemática premia quem tem estrutura, e aqui ela está.</p>
+                        <div class="product-cta">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="cta-button js-product-link" data-link-key="formulario_matematica">Garantir fórmulário de Matemática</a>
+                        </div>
+                    </div>
                 </div>
             </div>
-            
-            <div style="text-align: center;">
-                <a href="https://pay.kiwify.com.br/QmsKFaJ" target="_blank" class="cta-button">Quero o Simulado</a>
+
+            <div class="products-category fade-in">
+                <p class="category-label" style="display: block; text-align: center;">Linha apostilas</p>
+                <h3 class="category-title">Apostilas, teoria e ITA desde 2004</h3>
+                <p class="category-sub">Cada apostila junta resumo teórico do assunto e todas as questões do ITA (objetiva e discursiva) desde 2004 daquele tema. <strong>Todas</strong> vêm com resolução comentada, uma a uma, pra você entender o raciocínio, não só bater o gabarito.</p>
+
+                <p class="apostilas-destaque fade-in"><strong>Todas as questões do ITA desde 2004</strong> do assunto da apostila, <strong>cada uma com resolução comentada</strong>, passo a passo.</p>
+
+                <div class="benefits-grid benefits-grid--3">
+                    <div class="benefit-card fade-in apostila-card">
+                        <div class="product-image-slot has-img product-image-carousel" data-img-slot="apostila-matematica" aria-label="Galeria apostila de Matemática">
+                            <div class="carousel-viewport">
+                                <div class="carousel-track">
+                                    <img src="apostm1.jpeg" alt="Apostila de Matemática">
+                                    <img src="apostm2.jpeg" alt="">
+                                    <img src="apostm3.jpeg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-icon">∞</div>
+                        <h3>Apostila de Matemática</h3>
+                        <div class="product-price"><small>por apostila</small><br>R$ 40,00</div>
+                        <p class="benefit-intro">Teoria enxuta e banco real de questões do ITA no tema, tudo comentado do jeito que dá pra copiar na prova.</p>
+                        <ul>
+                            <li><span class="subject">Complexos</span></li>
+                            <li><span class="subject">Polinômios</span></li>
+                            <li><span class="subject">Trigonometria</span></li>
+                            <li><span class="subject">Todas</span> as questões do ITA desde 2004 do assunto</li>
+                            <li><span class="subject">Resolução comentada</span> em cada questão</li>
+                        </ul>
+                        <p class="benefit-conclusion">Do conceito à prova, sem enrolação.</p>
+                        <div class="product-cta product-cta-stack">
+                            <a href="https://pay.kiwify.com.br/qvU4xou" target="_blank" rel="noopener noreferrer" class="cta-button">Complexos</a>
+                            <a href="https://pay.kiwify.com.br/tN05yjU" target="_blank" rel="noopener noreferrer" class="cta-button">Polinômios</a>
+                            <a href="https://pay.kiwify.com.br/u3pFNNd" target="_blank" rel="noopener noreferrer" class="cta-button">Trigonometria</a>
+                        </div>
+                    </div>
+
+                    <div class="benefit-card fade-in apostila-card">
+                        <div class="product-image-slot has-img product-image-carousel" data-img-slot="apostila-fisica" aria-label="Galeria apostila de Física">
+                            <div class="carousel-viewport">
+                                <div class="carousel-track">
+                                    <img src="apostf1.jpeg" alt="Apostila de Física">
+                                    <img src="apostf2.jpeg" alt="">
+                                    <img src="apostf3.jpeg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-icon">〰️</div>
+                        <h3>Apostila de Física</h3>
+                        <div class="product-price"><small>por apostila</small><br>R$ 40,00</div>
+                        <p class="benefit-intro">Física pesada pede intuição e método. Aqui você treina o que mais cobra no ITA, com questão comentada do começo ao fim.</p>
+                        <ul>
+                            <li><span class="subject">Ondulatória</span></li>
+                            <li><span class="subject">Termodinâmica</span></li>
+                            <li><span class="subject">Física Moderna</span></li>
+                            <li>Objetivas e <span class="subject">discursivas</span> desde 2004</li>
+                            <li><span class="subject">Cada questão</span> com resolução comentada</li>
+                        </ul>
+                        <p class="benefit-conclusion">Menos achismo, mais conta fechada.</p>
+                        <div class="product-cta product-cta-stack">
+                            <a href="https://pay.kiwify.com.br/lzVrF3j" target="_blank" rel="noopener noreferrer" class="cta-button">Ondulatória</a>
+                            <a href="https://pay.kiwify.com.br/yFg6T6e" target="_blank" rel="noopener noreferrer" class="cta-button">Termodinâmica</a>
+                            <a href="https://pay.kiwify.com.br/K5i4Yuy" target="_blank" rel="noopener noreferrer" class="cta-button">Física Moderna</a>
+                        </div>
+                    </div>
+
+                    <div class="benefit-card fade-in apostila-card">
+                        <div class="product-image-slot has-img product-image-carousel" data-img-slot="apostila-quimica" aria-label="Galeria apostila de Química">
+                            <div class="carousel-viewport">
+                                <div class="carousel-track">
+                                    <img src="apostq1.jpeg" alt="Apostila de Química">
+                                    <img src="apostq2.jpeg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-icon">⚗️</div>
+                        <h3>Apostila de Química</h3>
+                        <div class="product-price"><small>por apostila</small><br>R$ 40,00</div>
+                        <p class="benefit-intro">Química ITA é enunciado apertado e conceito certo. Teoria e questão no mesmo lugar, com comentário em todas.</p>
+                        <ul>
+                            <li><span class="subject">Equilíbrio Químico</span></li>
+                            <li><span class="subject">Cinética</span></li>
+                            <li><span class="subject">Termoquímica</span></li>
+                            <li><span class="subject">Todas</span> as questões do ITA desde 2004 do tema</li>
+                            <li><span class="subject">Resolução comentada</span> em todas</li>
+                        </ul>
+                        <p class="benefit-conclusion">Treina no padrão que importa.</p>
+                        <div class="product-cta product-cta-stack">
+                            <a href="https://pay.kiwify.com.br/MtjFhFU" target="_blank" rel="noopener noreferrer" class="cta-button">Equilíbrio Químico</a>
+                            <a href="https://pay.kiwify.com.br/tAz8lJf" target="_blank" rel="noopener noreferrer" class="cta-button">Cinética</a>
+                            <a href="https://pay.kiwify.com.br/xQb2bB1" target="_blank" rel="noopener noreferrer" class="cta-button">Termoquímica</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <a href="#preco" class="cta-button secondary">Ver investimento</a>
             </div>
         </div>
     </section>
@@ -812,16 +1171,28 @@
     <!-- Pricing Section -->
     <section class="pricing" id="preco">
         <div class="container">
-            <h2 class="section-title fade-in">Invista na Sua <span>Aprovação</span></h2>
+            <h2 class="section-title fade-in">Invista Com <span>Inteligência</span></h2>
             
-            <div class="price-card fade-in">
-                <p class="price-info">Simulados ITA</p>
-                <div class="price-value">
-                    <small>R$</small> 329,90
+            <div class="pricing-grid">
+                <div class="price-card fade-in">
+                    <p class="price-info">Fórmulários ITATOPICS</p>
+                    <div class="price-value">
+                        <small>R$</small> 30,00
+                    </div>
+                    <p class="price-info">Por fórmulário (Física, Química ou Matemática)</p>
+                    <p class="price-info" style="margin-top: 1rem; font-size: 1rem;">Revisão premium, formato de aprovado, pronta para usar na reta final.</p>
+                    <a href="#produtos" class="cta-button">Escolher meu fórmulário</a>
                 </div>
-                <p class="price-info">Menos que R$ 10,00/simulado</p>
-                <p class="price-info" style="margin-top: 1rem; font-size: 1rem;">Acesso vitalício aos simulados</p>
-                <a href="https://pay.kiwify.com.br/QmsKFaJ" target="_blank" class="cta-button">Quero Minha Vaga Agora</a>
+
+                <div class="price-card fade-in no-ribbon soft">
+                    <p class="price-info">Apostilas ITATOPICS</p>
+                    <div class="price-value">
+                        <small>R$</small> 40,00
+                    </div>
+                    <p class="price-info">R$ 40,00 por apostila (cada tema com botão próprio na seção de produtos)</p>
+                    <p class="price-info" style="margin-top: 1rem; font-size: 1rem;">Resumo teórico, questões do ITA desde 2004 (objetiva e discursiva) e <strong style="color: var(--ita-gold);">todas</strong> as resoluções comentadas passo a passo.</p>
+                    <a href="#produtos" class="cta-button secondary">Ver apostilas</a>
+                </div>
             </div>
         </div>
     </section>
@@ -829,11 +1200,11 @@
     <!-- Final CTA -->
     <section class="final-cta">
         <div class="container">
-            <h2 class="section-title fade-in">O H8 Te Espera</h2>
-            <p class="fade-in">Não deixe para "ver no que dá".</p>
-            <p class="fade-in urgency">O portão só abre para quem se prepara de verdade.</p>
+            <h2 class="section-title fade-in">O ITA Premia <span>Quem Executa</span></h2>
+            <p class="fade-in">Não espere o momento ideal. O ideal chega quando você cruza teoria, fórmulas na ponta da língua e questões de prova com resolução séria.</p>
+            <p class="fade-in urgency">Escolha seu fórmulário ou sua apostila e comece o próximo ciclo com material à altura do seu objetivo.</p>
             <br>
-            <a href="https://pay.kiwify.com.br/QmsKFaJ" target="_blank" class="cta-button fade-in">Clique Aqui e Garanta Sua Vaga</a>
+            <a href="#produtos" class="cta-button fade-in">Ir para os materiais</a>
         </div>
     </section>
 
@@ -846,10 +1217,73 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2025 Simulados ITATOPICS. Todos os direitos reservados.</p>
+        <p>© 2026 ITATOPICS, Fórmulas e Apostilas. Todos os direitos reservados.</p>
     </footer>
 
     <script>
+        /**
+         * Fórmulários: um checkout por fórmulário (Física, Química, Matemática).
+         * Apostilas por tópico: URLs diretos nos botões da seção de produtos.
+         */
+        const FORMULARIO_LINKS = {
+            formulario_fisica: '',
+            formulario_quimica: '',
+            formulario_matematica: ''
+        };
+
+        function applyProductLinks() {
+            document.querySelectorAll('.js-product-link[data-link-key]').forEach(function (anchor) {
+                var key = anchor.getAttribute('data-link-key');
+                var url = (FORMULARIO_LINKS[key] || '').trim();
+                if (url) {
+                    anchor.setAttribute('href', url);
+                    anchor.setAttribute('target', '_blank');
+                    anchor.setAttribute('rel', 'noopener noreferrer');
+                } else {
+                    anchor.setAttribute('href', '#produtos');
+                    anchor.removeAttribute('target');
+                    anchor.removeAttribute('rel');
+                }
+            });
+        }
+
+        applyProductLinks();
+
+        (function initProductImageCarousels() {
+            var SLIDE_MS = 3800;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
+            document.querySelectorAll('.product-image-carousel').forEach(function (root, carouselIndex) {
+                var track = root.querySelector('.carousel-track');
+                if (!track) return;
+                var n = track.querySelectorAll('img').length;
+                if (n < 2) return;
+
+                var i = 0;
+                var stagger = (carouselIndex % 6) * 400;
+
+                function step() {
+                    var next = (i + 1) % n;
+                    if (next === 0) {
+                        track.style.transition = 'none';
+                        track.style.transform = 'translateX(0)';
+                        void track.offsetWidth;
+                        track.style.transition = '';
+                        i = 0;
+                    } else {
+                        track.style.transform = 'translateX(-' + next * 100 + '%)';
+                        i = next;
+                    }
+                }
+
+                setTimeout(function () {
+                    setInterval(step, SLIDE_MS);
+                }, stagger);
+            });
+        })();
+
         // Scroll animation
         const observerOptions = {
             threshold: 0.1,
